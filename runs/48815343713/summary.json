@@ -1,0 +1,39 @@
+{
+  "status": "failed",
+  "startedAt": "2026-12-11T15:36:54.723Z",
+  "durationMs": 478931,
+  "totals": {
+    "tests": 189,
+    "passed": 124,
+    "knownBugs": 13,
+    "flaky": 0,
+    "failed": 52,
+    "skipped": 0
+  },
+  "byProject": {
+    "e2e": 138,
+    "integration": 19,
+    "security": 32
+  },
+  "bugsConfirmedThisRun": [
+    "BUG-001",
+    "BUG-002",
+    "BUG-003",
+    "BUG-004",
+    "BUG-005",
+    "BUG-008",
+    "BUG-009",
+    "BUG-010",
+    "BUG-011",
+    "BUG-012",
+    "BUG-013",
+    "BUG-014"
+  ],
+  "metrics": {
+    "LCP:/ records Largest Contentful Paint": "/: 392ms (img ) · CLS 0.001 · TTFB 130ms",
+    "LCP:/contact records Largest Contentful Paint": "/contact: 936ms (p We use cookies to make this site work, t) · CLS 0.000 · TTFB 173ms",
+    "LCP:/work records Largest Contentful Paint": "/work: 416ms (p Techdome case studies are real systems w) · CLS 0.000 · TTFB 169ms",
+    "page-weight:homepage stays within a 3 MB transfer budget": "total 0.68 MB · images 0.04 MB · JS 294 KB · HTML 432 KB decoded",
+    "fast-3g:hero is readable within 10 s on a throttled \"Fast 3G\" connection": "h1 visible 3514 ms · CTA visible 3691 ms"
+  }
+}
