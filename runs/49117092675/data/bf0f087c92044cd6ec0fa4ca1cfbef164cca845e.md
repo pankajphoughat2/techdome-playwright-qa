@@ -1,0 +1,1617 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: e2e/mobile.spec.ts >> Responsive — tablet 768px @US-009 @US-010 >> hamburger opens a menu that navigates to a page
+- Location: tests/e2e/mobile.spec.ts:32:9
+
+# Error details
+
+```
+Error: expect(locator).toHaveAttribute(expected) failed
+
+Locator: getByRole('button', { name: 'Close navigation' })
+Expected: "true"
+Error: strict mode violation: getByRole('button', { name: 'Close navigation' }) resolved to 2 elements:
+    1) <button aria-expanded="true" aria-controls="mobile-nav" aria-label="Close navigation" class="lg:hidden p-2 rounded-sm border transition-colors shrink-0 text-ink-2 hover:text-ink hover:bg-mist border-line">…</button> aka getByRole('banner').getByRole('button', { name: 'Close navigation' })
+    2) <button type="button" aria-label="Close navigation" class="p-2 rounded-md border border-slate-200 text-slate-700 hover:text-black hover:bg-slate-100 active:scale-95 transition-all">…</button> aka getByRole('dialog', { name: 'Site Navigation' }).getByRole('button', { name: 'Close navigation' })
+
+Call log:
+  - Expect "toHaveAttribute" getByRole('button', { name: 'Close navigation' }) with timeout 2000ms
+  - waiting for getByRole('button', { name: 'Close navigation' })
+
+
+Call Log:
+- Timeout 15000ms exceeded while waiting on the predicate
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - link "Techdome Venture Studio — home" [ref=e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e7]:
+          - img "Techdome" [ref=e8]
+          - generic [ref=e10]: Venture Studio
+      - generic [ref=e11]:
+        - link "Contact Us" [ref=e12] [cursor=pointer]:
+          - /url: /contact
+        - button "Close navigation" [expanded] [active] [ref=e17]
+  - dialog "Site Navigation" [ref=e21]:
+    - generic [ref=e22]:
+      - link "Techdome home" [ref=e23] [cursor=pointer]:
+        - /url: /
+        - img "Techdome" [ref=e24]
+      - button "Close navigation" [ref=e25]
+    - generic [ref=e29]:
+      - button "Services" [ref=e31]
+      - button "Portfolio" [ref=e36]
+      - button "Insights" [ref=e41]
+      - button "Company" [ref=e46]
+      - link "Ventures" [ref=e51] [cursor=pointer]:
+        - /url: /ventures
+    - link "Book a 30-min call" [ref=e56] [cursor=pointer]:
+      - /url: /contact
+  - main [ref=e60]:
+    - generic [ref=e61]:
+      - generic [ref=e65]:
+        - generic [ref=e66]:
+          - generic [ref=e67]: PRODUCT VENTURE STUDIO
+          - heading "Your product team, fully assembled. AI consultancy, ventures and software development" [level=1] [ref=e70]:
+            - generic [ref=e71]: Your product team,
+            - generic [ref=e73]: fully assembled.
+            - generic [ref=e75]: AI consultancy, ventures and software development
+          - paragraph [ref=e76]: "We build software ventures two ways: our own products, and yours. The same senior pods, the same playbook — from an empty repository to paying customers."
+          - generic [ref=e77]:
+            - link "Book a product teardown" [ref=e78] [cursor=pointer]:
+              - /url: /contact
+            - link "See what we've built" [ref=e82] [cursor=pointer]:
+              - /url: /work
+          - link "Ventures Raising pre-seed or seed? Pitch Techdome Ventures" [ref=e86] [cursor=pointer]:
+            - /url: /ventures
+            - generic [ref=e87]: Ventures
+            - generic [ref=e88]: Raising pre-seed or seed? Pitch Techdome Ventures
+          - generic [ref=e91]:
+            - generic [ref=e93]:
+              - generic [ref=e94]: 7+
+              - generic [ref=e96]: In-house ventures built
+            - generic [ref=e98]:
+              - generic [ref=e99]: 40+
+              - generic [ref=e101]: Client ventures shipped
+            - link "100% Job success on Upwork" [ref=e102] [cursor=pointer]:
+              - /url: https://www.upwork.com/agencies/techdome
+              - generic [ref=e103]:
+                - generic [ref=e104]: 100%
+                - generic [ref=e106]: Job success on Upwork
+        - generic [ref=e108]:
+          - generic [ref=e115]:
+            - generic [ref=e116]: 100%
+            - generic [ref=e117]: Job Successon Upwork
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - img "Venture Studio"
+                - generic:
+                  - generic: Venture studio
+                  - generic: Blank repo to launch
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - img "Dedicated Pods"
+                - generic:
+                  - generic: Dedicated pods
+                  - generic: Senior, in-house
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - img "n8n"
+                - generic:
+                  - generic: n8n automation
+                  - generic: Self-hosted
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - img "AI & GraphRAG"
+                - generic:
+                  - generic: AI & GraphRAG
+                  - generic: Retrieval in production
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - img "Aether Voice"
+                - generic:
+                  - generic: Voice agents
+                  - generic: Aether Voice
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - img "HIPAA Compliant"
+                - generic:
+                  - generic: HIPAA & BAA
+                  - generic: Compliance day zero
+      - generic [ref=e120]:
+        - generic [ref=e121]: Independently verifiable
+        - generic [ref=e122]:
+          - link "Upwork Upwork Top Rated Plus · 100% JSS" [ref=e124] [cursor=pointer]:
+            - /url: https://www.upwork.com/agencies/techdome
+            - generic [ref=e125]:
+              - img "Upwork" [ref=e127]
+              - generic [ref=e129]:
+                - generic [ref=e130]: Upwork
+                - generic [ref=e131]: Top Rated Plus · 100% JSS
+          - generic [ref=e134]:
+            - img "Microsoft" [ref=e136]
+            - generic [ref=e141]:
+              - generic [ref=e142]: Microsoft for Startups
+              - generic [ref=e143]: Founders Hub Tier L4
+          - link "freeCodeCamp Our n8n course · 140K+ views" [ref=e145] [cursor=pointer]:
+            - /url: https://www.youtube.com/watch?v=YY-egxTQirA
+            - generic [ref=e151]:
+              - generic [ref=e152]: freeCodeCamp
+              - generic [ref=e153]: Our n8n course · 140K+ views
+          - generic [ref=e156]:
+            - img "ISO Accredited" [ref=e158]
+            - generic [ref=e164]:
+              - generic [ref=e165]: ISO Accredited
+              - generic [ref=e166]: International Standard
+          - generic [ref=e169]:
+            - img "DPIIT Recognized" [ref=e171]:
+              - generic [ref=e176]: DPIIT
+              - generic [ref=e177]: GOVT. OF INDIA
+            - generic [ref=e178]:
+              - generic [ref=e179]: DPIIT Recognized
+              - generic [ref=e180]: Govt. of India · Startup
+          - 'link "Product Hunt Product Hunt #4 Product of the Day ×2" [ref=e182] [cursor=pointer]':
+            - /url: https://www.producthunt.com/products/sparrow-4
+            - generic [ref=e183]:
+              - img "Product Hunt" [ref=e185]
+              - generic [ref=e187]:
+                - generic [ref=e188]: Product Hunt
+                - generic [ref=e189]: "#4 Product of the Day ×2"
+      - generic [ref=e190]:
+        - generic [ref=e193]:
+          - generic [ref=e194]: Dedicated engineering teams
+          - heading "Real engineers off our own bench, not a stack of CVs." [level=2] [ref=e196]:
+            - generic [ref=e197]: Real
+            - generic [ref=e198]: engineers
+            - generic [ref=e199]: "off"
+            - generic [ref=e200]: our
+            - generic [ref=e201]: own
+            - generic [ref=e202]: bench,
+            - generic [ref=e203]: not
+            - generic [ref=e204]: a
+            - generic [ref=e205]: stack
+            - generic [ref=e206]: of
+            - generic [ref=e207]: CVs.
+          - paragraph [ref=e209]: Every developer is full-time, in-house, and screened on live code. Explore how our teams assemble for building new products, scaling your existing squad, or automating operations.
+          - generic [ref=e211]:
+            - generic [ref=e212]:
+              - generic [ref=e213]:
+                - generic [ref=e214]:
+                  - generic [ref=e219]: techdome.io/studio
+                  - generic [ref=e220]: Assembling
+                - generic [ref=e224]:
+                  - tablist "Engagement type" [ref=e225]:
+                    - tab "New Product 6" [selected] [ref=e226]:
+                      - generic [ref=e228]:
+                        - text: New Product
+                        - generic [ref=e229]: "6"
+                    - tab "Team Extension 5" [ref=e230]:
+                      - generic [ref=e231]:
+                        - text: Team Extension
+                        - generic [ref=e232]: "5"
+                    - tab "AI & Automation 5" [ref=e233]:
+                      - generic [ref=e234]:
+                        - text: AI & Automation
+                        - generic [ref=e235]: "5"
+                  - generic [ref=e236]: 6 of 80 assigned
+                - generic [ref=e238]:
+                  - generic [ref=e239]: Each square is one engineer
+                  - generic [ref=e240]: In-house, full-time
+                - tabpanel "New Product 6" [ref=e402]:
+                  - list [ref=e403]:
+                    - listitem [ref=e404]:
+                      - generic [aria-hidden] [ref=e405]: PA
+                      - generic [ref=e406]:
+                        - generic [ref=e407]: Product Architect
+                        - generic [ref=e408]: Architecture · Roadmap
+                    - listitem [ref=e412]:
+                      - generic [aria-hidden] [ref=e413]: BE
+                      - generic [ref=e414]:
+                        - generic [ref=e415]: Backend Lead
+                        - generic [ref=e416]: Node · PostgreSQL
+                    - listitem [ref=e420]:
+                      - generic [aria-hidden] [ref=e421]: FE
+                      - generic [ref=e422]:
+                        - generic [ref=e423]: Frontend Engineer
+                        - generic [ref=e424]: Next.js · TypeScript
+                    - listitem [ref=e428]:
+                      - generic [aria-hidden] [ref=e429]: AI
+                      - generic [ref=e430]:
+                        - generic [ref=e431]: AI / ML Engineer
+                        - generic [ref=e432]: GraphRAG · Agents
+                    - listitem [ref=e436]:
+                      - generic [aria-hidden] [ref=e437]: QA
+                      - generic [ref=e438]:
+                        - generic [ref=e439]: QA Engineer
+                        - generic [ref=e440]: Automation · Testing
+                    - listitem [ref=e444]:
+                      - generic [aria-hidden] [ref=e445]: DL
+                      - generic [ref=e446]:
+                        - generic [ref=e447]: Delivery Lead
+                        - generic [ref=e448]: Weekly Sprint Demos
+                - generic [ref=e452]:
+                  - generic [ref=e453]:
+                    - generic [ref=e454]: 8-Week build timeline
+                    - generic [ref=e455]: Delivery Cadence
+                  - generic [ref=e456]:
+                    - generic [ref=e457]:
+                      - generic [ref=e458]: Wk 1
+                      - generic [ref=e459]: Architecture
+                    - generic [ref=e460]:
+                      - generic [ref=e461]: Wk 2–3
+                      - generic [ref=e462]: Core Engine
+                    - generic [ref=e463]:
+                      - generic [ref=e464]: Wk 4–6
+                      - generic [ref=e465]: Features
+                    - generic [ref=e466]:
+                      - generic [ref=e467]: Wk 7
+                      - generic [ref=e468]: QA & Audit
+                    - generic [ref=e469]:
+                      - generic [ref=e470]: Wk 8+
+                      - generic [ref=e471]: Launch
+              - generic [aria-hidden]:
+                - generic: 40+ client ventures shipped
+            - link "How we build new products" [ref=e473] [cursor=pointer]:
+              - /url: /studio
+        - generic [ref=e478]:
+          - generic [ref=e479]:
+            - generic [ref=e480]: Built with our own capital
+            - heading "No studio should ask you to trust software it has never shipped." [level=2] [ref=e482]:
+              - generic [ref=e483]: "No"
+              - generic [ref=e484]: studio
+              - generic [ref=e485]: should
+              - generic [ref=e486]: ask
+              - generic [ref=e487]: you
+              - generic [ref=e488]: to
+              - generic [ref=e489]: trust
+              - generic [ref=e490]: software
+              - generic [ref=e491]: it
+              - generic [ref=e492]: has
+              - generic [ref=e493]: never
+              - generic [ref=e494]: shipped.
+            - paragraph [ref=e496]: These run on our own money, our own pods, and our own on-call rota. The engineers who build them are the engineers we embed with you.
+          - generic [ref=e497]:
+            - article [ref=e499]:
+              - generic [ref=e500]:
+                - generic [ref=e501]: Developer Tools
+                - generic [ref=e502]:
+                  - img "Product Hunt" [ref=e503]
+                  - text: "PH #4 ×2"
+              - generic [ref=e506]:
+                - img "Sparrow origami bird logo" [ref=e507]
+                - generic [ref=e515]: Sparrow
+              - paragraph [ref=e516]: Open-source API testing, mocking and debugging suite
+              - link "Sparrow:" [ref=e517] [cursor=pointer]:
+                - /url: /products/sparrow
+            - article [ref=e523]:
+              - generic [ref=e524]: AI & HR Tech
+              - img "JustInterview.ai" [ref=e527]
+              - paragraph [ref=e528]: AI technical screening and video interviewing
+              - link "JustInterview.ai:" [ref=e529] [cursor=pointer]:
+                - /url: /products/justinterview-ai
+            - article [ref=e535]:
+              - generic [ref=e536]: Marketing & SEO
+              - img "CiteXL" [ref=e539]
+              - paragraph [ref=e540]: "AI visibility and SEO: get cited by AI engines"
+              - link "CiteXL:" [ref=e541] [cursor=pointer]:
+                - /url: /products/citexl
+            - article [ref=e547]:
+              - generic [ref=e548]: Fintech & Credit Tech
+              - img "Saral Funding" [ref=e551]
+              - paragraph [ref=e552]: Digital Loan Enablement & Intelligent Credit Advisory Platform
+              - link "Saral Funding:" [ref=e553] [cursor=pointer]:
+                - /url: /products/saral-funding
+            - article [ref=e559]:
+              - generic [ref=e560]: AI & Voice Agents
+              - img "Aether AI" [ref=e563]
+              - paragraph [ref=e564]: Conversational voice AI agents
+              - link "Aether Voice:" [ref=e565] [cursor=pointer]:
+                - /url: /products/aether-voice
+            - article [ref=e571]:
+              - generic [ref=e572]: Industrial AI & Manufacturing
+              - img "Catalyst" [ref=e575]
+              - paragraph [ref=e576]: AI-powered industrial intelligence platform
+              - link "Catalyst:" [ref=e577] [cursor=pointer]:
+                - /url: /products/catalyst
+            - article [ref=e583]:
+              - generic [ref=e584]: SEO & AI Search
+              - img "Geolytics" [ref=e587]
+              - paragraph [ref=e588]: SEO + AI-search visibility platform
+              - link "Geolytics:" [ref=e589] [cursor=pointer]:
+                - /url: /products/geolytics
+            - article [ref=e595]:
+              - generic [ref=e596]: Enterprise & Operations
+              - generic [ref=e599]:
+                - img "Techdome ARC" [ref=e600]
+                - generic [ref=e601]: Techdome ARC
+              - paragraph [ref=e602]: Venture and engineering pod operating system
+              - link "Techdome ARC:" [ref=e603] [cursor=pointer]:
+                - /url: /products/arc
+        - generic [ref=e609]:
+          - generic [ref=e610]:
+            - generic [ref=e611]:
+              - generic [ref=e612]: Proof of Execution • Case Studies
+              - heading "Proof of execution, not a logo wall." [level=2] [ref=e616]:
+                - generic [ref=e617]: Proof
+                - generic [ref=e618]: of
+                - generic [ref=e619]: execution,
+                - generic [ref=e620]: not
+                - generic [ref=e621]: a
+                - generic [ref=e622]: logo
+                - generic [ref=e623]: wall.
+              - paragraph [ref=e625]: End-to-end deliveries from blank repository to verified commercial outcomes by our in-house engineering pods.
+            - generic [ref=e626]:
+              - generic [ref=e627]:
+                - button "Previous engagement" [ref=e628] [cursor=pointer]
+                - button "Next engagement" [ref=e631] [cursor=pointer]
+              - link "All (63)" [ref=e634] [cursor=pointer]:
+                - /url: /work
+          - generic [ref=e639]:
+            - button "01 A Telehealth Platform Running Real Clinics" [ref=e640] [cursor=pointer]:
+              - generic [ref=e642]: "01"
+              - generic [ref=e643]: A Telehealth Platform Running Real Clinics
+            - button "02 A Clinic Operating System, Re-Platformed Mid-Flight" [ref=e644] [cursor=pointer]:
+              - generic [ref=e645]: "02"
+              - generic [ref=e646]: A Clinic Operating System, Re-Platformed Mid-Flight
+            - button "03 One Login Across an Entire Care Ecosystem" [ref=e647] [cursor=pointer]:
+              - generic [ref=e648]: "03"
+              - generic [ref=e649]: One Login Across an Entire Care Ecosystem
+            - button "04 From CRM Rescue to National Pharma Integration" [ref=e650] [cursor=pointer]:
+              - generic [ref=e651]: "04"
+              - generic [ref=e652]: From CRM Rescue to National Pharma Integration
+            - button "05 Accessibility for a National Tourism Programme" [ref=e653] [cursor=pointer]:
+              - generic [ref=e654]: "05"
+              - generic [ref=e655]: Accessibility for a National Tourism Programme
+            - button "06 A Conversational AI That Remembers" [ref=e656] [cursor=pointer]:
+              - generic [ref=e657]: "06"
+              - generic [ref=e658]: A Conversational AI That Remembers
+            - button "07 A Retail Health Chain Off Spreadsheets and Silos" [ref=e659] [cursor=pointer]:
+              - generic [ref=e660]: "07"
+              - generic [ref=e661]: A Retail Health Chain Off Spreadsheets and Silos
+            - button "08 Automation Sprints — Five High-Impact Case Proofs" [ref=e662] [cursor=pointer]:
+              - generic [ref=e663]: "08"
+              - generic [ref=e664]: Automation Sprints — Five High-Impact Case Proofs
+          - generic [ref=e665]:
+            - generic [ref=e666]:
+              - generic [ref=e667]:
+                - generic [ref=e668]: Healthcare
+                - generic [ref=e669]: A US & UK Telehealth Platform (GLP-1 Space)
+              - generic [ref=e670]:
+                - generic [ref=e671]: United States & UK
+                - generic [ref=e676]: 33 Engineers, Architects & QA
+                - generic [ref=e683]: 6-Month Initial Pod · Ongoing Scale
+            - generic [ref=e688]:
+              - generic [ref=e689]:
+                - generic [ref=e690]:
+                  - heading "A Telehealth Platform Running Real Clinics" [level=3] [ref=e691]
+                  - paragraph [ref=e692]: A dedicated 33-person pod built a multi-tenant clinical platform. Patients complete asynchronous intake on a white-labelled PWA, where BMI and contraindication rules are checked before a physician sees the case.
+                - generic [ref=e693]:
+                  - generic [ref=e694]: Clinical Pod Delivery Lifecycle
+                  - generic [ref=e703]:
+                    - generic [ref=e704]:
+                      - generic [ref=e705]: 01. SCOPE
+                      - generic [ref=e707]: Day 0 HIPAA & GDPR
+                      - generic [ref=e708]: EMR & E-Prescribe Audit
+                    - generic [ref=e709]:
+                      - generic [ref=e710]: 02. POD ARCH
+                      - generic [ref=e713]: 33-Engineer Pod
+                      - generic [ref=e714]: Multi-Tenant PostgreSQL + n8n
+                    - generic [ref=e715]:
+                      - generic [ref=e716]: 03. SCALE
+                      - generic [ref=e719]: 38 Clinics (US & UK)
+                      - generic [ref=e720]: 12,400+ Active Patients
+                - generic [ref=e721]:
+                  - generic [ref=e722]:
+                    - generic [ref=e723]: Architectural Deliverables
+                    - link "+1 more in full architecture" [ref=e724] [cursor=pointer]:
+                      - /url: /work/telehealth-platform-glp1
+                  - generic [ref=e729]:
+                    - generic [ref=e730]:
+                      - generic [ref=e731]: "01"
+                      - generic [ref=e732]: Row-level security isolates 38 clinic tenants in one database, with no per-tenant code branch
+                    - generic [ref=e733]:
+                      - generic [ref=e734]: "02"
+                      - generic [ref=e735]: Asynchronous chart review with a 45-second review target and escalation to video
+                - generic [ref=e736]:
+                  - generic [ref=e737]: "Stack:"
+                  - generic [ref=e738]: React
+                  - generic [ref=e739]: Tailwind CSS
+                  - generic [ref=e740]: Node.js
+                  - generic [ref=e741]: PostgreSQL 15 (row-level security)
+                  - generic [ref=e742]: KMS envelope encryption
+                  - generic [ref=e743]: AWS HIPAA infrastructure
+              - generic [ref=e744]:
+                - generic [ref=e745]:
+                  - generic [ref=e746]:
+                    - generic [ref=e747]: Verified Commercial Outcomes
+                    - generic [ref=e748]: Production Metrics
+                  - generic [ref=e753]:
+                    - generic [ref=e754]:
+                      - generic [ref=e755]:
+                        - generic [ref=e756]: Clinic Tenants
+                        - generic [ref=e763]: "38"
+                      - generic [ref=e764]: 10 fully operating at scale
+                    - generic [ref=e765]:
+                      - generic [ref=e766]:
+                        - generic [ref=e767]: Active Users
+                        - generic [ref=e771]: 12,400+
+                      - generic [ref=e772]: Patients managed on platform
+                    - generic [ref=e773]:
+                      - generic [ref=e774]:
+                        - generic [ref=e775]:
+                          - generic [ref=e776]: Monthly Encounters
+                          - generic [ref=e781]: Verified
+                        - generic [ref=e782]: "311"
+                      - generic [ref=e783]: Physician-approved in single month
+                    - generic [ref=e784]:
+                      - generic [ref=e785]:
+                        - generic [ref=e786]:
+                          - generic [ref=e787]: Monthly Platform Rev
+                          - generic [ref=e788]: Live Ops
+                        - generic [ref=e791]: ~$76K
+                      - generic [ref=e792]: ~$233 revenue per encounter
+                - link "case study" [ref=e793] [cursor=pointer]:
+                  - /url: /work/telehealth-platform-glp1
+        - generic [ref=e799]:
+          - generic [ref=e800]:
+            - generic [ref=e801]:
+              - generic [ref=e802]: Blogs & Insights
+              - heading "How we think and build." [level=2] [ref=e804]:
+                - generic [ref=e805]: How
+                - generic [ref=e806]: we
+                - generic [ref=e807]: think
+                - generic [ref=e808]: and
+                - generic [ref=e809]: build.
+              - paragraph [ref=e811]: Architectural teardowns, venture blueprints, AI trends, and practical lessons from our engineering and product teams.
+            - generic [ref=e812]:
+              - generic [ref=e813]:
+                - button "Previous articles" [ref=e814] [cursor=pointer]
+                - button "Next articles" [ref=e817] [cursor=pointer]
+              - link "Explore All Blogs" [ref=e820] [cursor=pointer]:
+                - /url: /insights
+          - generic [ref=e825]:
+            - 'link "deploying-mixtral-cost-latency-tradeoffs-cover.png AI & Machine Learning Dec 11, 2026 · 10 min read Deploying Mixtral: cost and latency trade-offs A practical guide to serving Mixtral 8x7B: routing, batching, GPU placement, observability and when dense models are safer. Techdome Engineering Techdome Engineering Engineering Team" [ref=e827] [cursor=pointer]':
+              - /url: /insights/deploying-mixtral-cost-latency-tradeoffs
+              - img "deploying-mixtral-cost-latency-tradeoffs-cover.png" [ref=e829]
+              - generic [ref=e830]:
+                - generic [ref=e831]:
+                  - generic [ref=e832]:
+                    - generic [ref=e833]: AI & Machine Learning
+                    - generic [ref=e834]: Dec 11, 2026
+                    - generic [ref=e835]: ·
+                    - generic [ref=e836]: 10 min read
+                  - 'heading "Deploying Mixtral: cost and latency trade-offs" [level=3] [ref=e837]'
+                  - paragraph [ref=e838]: "A practical guide to serving Mixtral 8x7B: routing, batching, GPU placement, observability and when dense models are safer."
+                - generic [ref=e840]:
+                  - img "Techdome Engineering" [ref=e842]
+                  - generic [ref=e843]:
+                    - generic [ref=e844]: Techdome Engineering
+                    - generic [ref=e845]: Engineering Team
+            - 'link "llms-clinical-products-fda-guardrails-cover.png Healthcare AI Dec 5, 2026 · 9 min read LLMs in clinical products: FDA guardrails for engineers Engineer-focused guidance for mapping FDA PCCP, GMLP, monitoring, testing and human oversight into clinical LLM product design. Techdome Engineering Techdome Engineering Engineering Team" [ref=e851] [cursor=pointer]':
+              - /url: /insights/llms-clinical-products-fda-guardrails
+              - img "llms-clinical-products-fda-guardrails-cover.png" [ref=e853]
+              - generic [ref=e854]:
+                - generic [ref=e855]:
+                  - generic [ref=e856]:
+                    - generic [ref=e857]: Healthcare AI
+                    - generic [ref=e858]: Dec 5, 2026
+                    - generic [ref=e859]: ·
+                    - generic [ref=e860]: 9 min read
+                  - 'heading "LLMs in clinical products: FDA guardrails for engineers" [level=3] [ref=e861]'
+                  - paragraph [ref=e862]: Engineer-focused guidance for mapping FDA PCCP, GMLP, monitoring, testing and human oversight into clinical LLM product design.
+                - generic [ref=e864]:
+                  - img "Techdome Engineering" [ref=e866]
+                  - generic [ref=e867]:
+                    - generic [ref=e868]: Techdome Engineering
+                    - generic [ref=e869]: Engineering Team
+            - 'link "production-grade-n8n-workflows-tests-cover.png n8n Automation Dec 3, 2026 · 9 min read Production-grade n8n workflows: idempotency and tests Safe n8n webhooks need stable idempotency keys, atomic claims, early responses, replayable DLQs and CI tests for duplicates. Techdome Engineering Techdome Engineering Engineering Team" [ref=e875] [cursor=pointer]':
+              - /url: /insights/production-grade-n8n-workflows-tests
+              - img "production-grade-n8n-workflows-tests-cover.png" [ref=e877]
+              - generic [ref=e878]:
+                - generic [ref=e879]:
+                  - generic [ref=e880]:
+                    - generic [ref=e881]: n8n Automation
+                    - generic [ref=e882]: Dec 3, 2026
+                    - generic [ref=e883]: ·
+                    - generic [ref=e884]: 9 min read
+                  - 'heading "Production-grade n8n workflows: idempotency and tests" [level=3] [ref=e885]'
+                  - paragraph [ref=e886]: Safe n8n webhooks need stable idempotency keys, atomic claims, early responses, replayable DLQs and CI tests for duplicates.
+                - generic [ref=e888]:
+                  - img "Techdome Engineering" [ref=e890]
+                  - generic [ref=e891]:
+                    - generic [ref=e892]: Techdome Engineering
+                    - generic [ref=e893]: Engineering Team
+            - link "split-query-rag-reliable-retrieval-cover.png AI & Machine Learning Nov 23, 2026 · 9 min read Split-query RAG design patterns for reliable retrieval Split-query RAG decomposes retrieval into locator, overview and content paths, then merges, reranks and falls back under SLO pressure. Techdome Engineering Techdome Engineering Engineering Team" [ref=e899] [cursor=pointer]:
+              - /url: /insights/split-query-rag-reliable-retrieval
+              - img "split-query-rag-reliable-retrieval-cover.png" [ref=e901]
+              - generic [ref=e902]:
+                - generic [ref=e903]:
+                  - generic [ref=e904]:
+                    - generic [ref=e905]: AI & Machine Learning
+                    - generic [ref=e906]: Nov 23, 2026
+                    - generic [ref=e907]: ·
+                    - generic [ref=e908]: 9 min read
+                  - heading "Split-query RAG design patterns for reliable retrieval" [level=3] [ref=e909]
+                  - paragraph [ref=e910]: Split-query RAG decomposes retrieval into locator, overview and content paths, then merges, reranks and falls back under SLO pressure.
+                - generic [ref=e912]:
+                  - img "Techdome Engineering" [ref=e914]
+                  - generic [ref=e915]:
+                    - generic [ref=e916]: Techdome Engineering
+                    - generic [ref=e917]: Engineering Team
+            - link "The full library Explore all 19 articles See every post" [ref=e922] [cursor=pointer]:
+              - /url: /insights
+              - generic [ref=e923]: The full library
+              - generic [ref=e924]:
+                - generic [ref=e925]: Explore all 19 articles
+                - generic [ref=e926]: See every post
+        - generic [ref=e932]:
+          - generic [ref=e933]:
+            - generic [ref=e934]:
+              - generic [ref=e935]: Defensible numbers
+              - heading "Measurable outcomes, zero inflated claims." [level=2] [ref=e936]:
+                - generic [ref=e937]: Measurable
+                - generic [ref=e938]: outcomes,
+                - generic [ref=e939]: zero
+                - generic [ref=e940]: inflated
+                - generic [ref=e941]: claims.
+            - generic [ref=e942]: Independently verifiable record
+          - generic [ref=e948]:
+            - link "Techdome Studio Explore 6 Years Shipping Software Since 2020 Continuous product engineering since 2020" [ref=e950] [cursor=pointer]:
+              - /url: /about
+              - generic [ref=e953]:
+                - generic [ref=e954]:
+                  - img "Techdome Studio" [ref=e956]
+                  - generic [ref=e959]: Explore
+                - generic [ref=e964]: 6 Years
+                - generic [ref=e966]: Shipping Software Since 2020
+              - generic [ref=e967]: Continuous product engineering since 2020
+            - link "n8n Explore 80% Back-Office Workload Cut For a US mortgage lender, via automated n8n pipelines" [ref=e969] [cursor=pointer]:
+              - /url: /automation
+              - generic [ref=e972]:
+                - generic [ref=e973]:
+                  - img "n8n" [ref=e975]
+                  - generic [ref=e977]: Explore
+                - generic [ref=e982]: 80%
+                - generic [ref=e984]: Back-Office Workload Cut
+              - generic [ref=e985]: For a US mortgage lender, via automated n8n pipelines
+            - 'link "Product Hunt Explore #4 ×2 Product Hunt Product of the Day For our own open-source product, Sparrow" [ref=e987] [cursor=pointer]':
+              - /url: /products/sparrow
+              - generic [ref=e990]:
+                - generic [ref=e991]:
+                  - img "Product Hunt" [ref=e993]
+                  - generic [ref=e995]: Explore
+                - generic [ref=e1000]: "#4 ×2"
+                - generic [ref=e1002]: Product Hunt Product of the Day
+              - generic [ref=e1003]: For our own open-source product, Sparrow
+            - link "Upwork Verify $300K+ / 100% 100% Job Success on Upwork (7,155+ Hrs) 44 engagements · 7,155+ hours · Top Rated Plus ×3" [ref=e1005] [cursor=pointer]:
+              - /url: https://www.upwork.com/agencies/techdome
+              - generic [ref=e1008]:
+                - generic [ref=e1009]:
+                  - img "Upwork" [ref=e1011]
+                  - generic [ref=e1013]: Verify
+                - generic [ref=e1018]: $300K+ / 100%
+                - generic [ref=e1020]: 100% Job Success on Upwork (7,155+ Hrs)
+              - generic [ref=e1021]: 44 engagements · 7,155+ hours · Top Rated Plus ×3
+        - generic [ref=e1024]:
+          - generic [ref=e1025]:
+            - generic [ref=e1026]: Three ways in · Services
+            - heading "Pick the commitment, not the package." [level=2] [ref=e1028]:
+              - generic [ref=e1029]: Pick
+              - generic [ref=e1030]: the
+              - generic [ref=e1031]: commitment,
+              - generic [ref=e1032]: not
+              - generic [ref=e1033]: the
+              - generic [ref=e1034]: package.
+            - paragraph [ref=e1036]: Founders and operators come to us at different stages. These are genuinely different engagements — different teams, different risk, different pricing — and each one has shipped work behind it you can read.
+          - generic [ref=e1037]:
+            - generic [ref=e1039] [cursor=pointer]:
+              - 'link "Explore Venture Studio: Explore the blueprint" [ref=e1040]':
+                - /url: /studio
+                - generic [ref=e1041]: Venture Studio — Explore the blueprint
+              - generic:
+                - generic:
+                  - generic:
+                    - img "Venture Studio"
+                  - generic: "01"
+                - generic: The system does not exist yet
+                - heading "Venture Studio" [level=3]
+                - paragraph: We build your venture from day zero to paying customers.
+                - paragraph: Point our blueprint and a full-stack pod at your venture. Architecture, compliance, MVP and launch — five stages on one eight-week axis.
+                - generic:
+                  - generic: What ships
+                  - list:
+                    - listitem:
+                      - generic: System architecture and data model
+                    - listitem:
+                      - generic: Full-stack MVP in eight weeks
+                    - listitem:
+                      - generic: Dedicated senior pod
+                    - listitem:
+                      - generic: Day-zero HIPAA architecture & security posture
+              - generic [ref=e1043]:
+                - link "311 Case study Monthly Encounters — A US & UK Telehealth Platform (GLP-1 Space)" [ref=e1044]:
+                  - /url: /work/telehealth-platform-glp1
+                  - generic [ref=e1045]:
+                    - generic [ref=e1046]: "311"
+                    - generic [ref=e1047]: Case study
+                  - generic [ref=e1052]: Monthly Encounters — A US & UK Telehealth Platform (GLP-1 Space)
+                - generic [ref=e1053]: Explore the blueprint
+            - generic [ref=e1059] [cursor=pointer]:
+              - 'link "Explore Staff Augmentation: Scale your pod" [ref=e1060]':
+                - /url: /staff-augmentation
+                - generic [ref=e1061]: Staff Augmentation — Scale your pod
+              - generic:
+                - generic:
+                  - generic:
+                    - img "Dedicated Pods"
+                  - generic: "02"
+                - generic: You have the roadmap, not the hands
+                - heading "Staff Augmentation" [level=3]
+                - paragraph: Vetted engineers inside your sprint cycle within two weeks.
+                - paragraph: Not a resume-forwarding body shop. The engineers we place are the same ones who build our own products, screened through JustInterview.ai.
+                - generic:
+                  - generic: What ships
+                  - list:
+                    - listitem:
+                      - generic: Senior full-stack and systems architects
+                    - listitem:
+                      - generic: Screened and code-verified
+                    - listitem:
+                      - generic: 4–6 hrs daily overlap with your day
+                    - listitem:
+                      - generic: Replacement guarantee
+              - generic [ref=e1063]:
+                - link "13 Days Case study Follow-on SOW — A Multi-Vendor Telehealth Care Ecosystem" [ref=e1064]:
+                  - /url: /work/unified-care-ecosystem-sso
+                  - generic [ref=e1065]:
+                    - generic [ref=e1066]: 13 Days
+                    - generic [ref=e1067]: Case study
+                  - generic [ref=e1072]: Follow-on SOW — A Multi-Vendor Telehealth Care Ecosystem
+                - generic [ref=e1073]: Scale your pod
+            - generic [ref=e1079] [cursor=pointer]:
+              - 'link "Explore n8n & AI Automation: Explore automation" [ref=e1080]':
+                - /url: /automation
+                - generic [ref=e1081]: n8n & AI Automation — Explore automation
+              - generic:
+                - generic:
+                  - generic:
+                    - img "n8n"
+                  - generic: "03"
+                - generic: It works, but a person is the glue
+                - heading "n8n & AI Automation" [level=3]
+                - paragraph: Automation that runs in mission-critical production.
+                - paragraph: Self-hosted n8n clusters, GraphRAG memory, WhatsApp bridges and voice agents — with the retry, dead-letter and audit layers nobody demos.
+                - generic:
+                  - generic: What ships
+                  - list:
+                    - listitem:
+                      - generic: Self-hosted enterprise n8n clusters
+                    - listitem:
+                      - generic: GraphRAG on Apache AGE + pgvector
+                    - listitem:
+                      - generic: Multilingual voice agents
+                    - listitem:
+                      - generic: Retry telemetry and audit logging
+              - generic [ref=e1083]:
+                - link "80% Case study Workload Cut — Five Rapid Automation Deployments" [ref=e1084]:
+                  - /url: /work/automation-sprints-grid
+                  - generic [ref=e1085]:
+                    - generic [ref=e1086]: 80%
+                    - generic [ref=e1087]: Case study
+                  - generic [ref=e1092]: Workload Cut — Five Rapid Automation Deployments
+                - generic [ref=e1093]: Explore automation
+          - generic [ref=e1098]:
+            - generic [ref=e1099]: Looking for a side-by-side breakdown of all three practice areas?
+            - link "Explore all practice areas & delivery models" [ref=e1100] [cursor=pointer]:
+              - /url: /services
+        - region [ref=e1105]:
+          - generic [ref=e1107]:
+            - generic [ref=e1108]:
+              - generic [ref=e1109]: Global Capability Centre
+              - heading "Your own engineering centre in India." [level=2] [ref=e1110]
+              - paragraph [ref=e1111]: A named team in Hyderabad and Indore that we recruit and run for you, with the option to hand it over.
+            - link "See GCC services" [ref=e1112] [cursor=pointer]:
+              - /url: /gcc
+        - generic [ref=e1118]:
+          - generic [ref=e1119]:
+            - generic [ref=e1120]: Who we are
+            - heading "A software development company that builds its own products too." [level=2] [ref=e1122]:
+              - generic [ref=e1123]: A
+              - generic [ref=e1124]: software
+              - generic [ref=e1125]: development
+              - generic [ref=e1126]: company
+              - generic [ref=e1127]: that
+              - generic [ref=e1128]: builds
+              - generic [ref=e1129]: its
+              - generic [ref=e1130]: own
+              - generic [ref=e1131]: products
+              - generic [ref=e1132]: too.
+            - generic [ref=e1134]:
+              - paragraph [ref=e1135]: Techdome Venture Studio is a custom software development company in India. We have legal entities in the US and the UAE, and clients across the US, the UK, Europe, the UAE and India. We work as a technology partner for startups, and as a software development agency for established teams that need senior engineers fast.
+              - paragraph [ref=e1136]: As a product development company, we take a product idea to a launched digital product, with design and engineering under one roof. Our custom software development services cover product design, web and mobile apps, AI and automation, and dedicated teams that work as part of your own. We follow one set of product development processes for our app development, whether we are building our software products or yours. That keeps the user experiences consistent from the first sprint to release.
+            - generic [ref=e1138]:
+              - link "See our software development services" [ref=e1139] [cursor=pointer]:
+                - /url: /services
+              - link "Read the case studies" [ref=e1144] [cursor=pointer]:
+                - /url: /work
+          - generic [ref=e1149]:
+            - heading "How should you compare software development companies?" [level=3] [ref=e1150]
+            - paragraph [ref=e1151]: Ask every vendor these four questions. Here are our answers.
+            - generic [ref=e1152]:
+              - generic [ref=e1153]:
+                - term [ref=e1154]: Do they build their own products?
+                - definition [ref=e1155]: We have built 7+ in-house ventures, including Sparrow and JustInterview.ai, with the same senior engineers who work on client builds.
+              - generic [ref=e1156]:
+                - term [ref=e1157]: Will you meet the engineers before you sign?
+                - definition [ref=e1158]: Yes. You interview every developer yourself, and an NDA and IP assignment are signed before anyone sees your code.
+              - generic [ref=e1159]:
+                - term [ref=e1160]: How are development costs set?
+                - definition [ref=e1161]: Fixed-scope sprints from $8,000 with the deliverable and the dates agreed up front, or a monthly retainer for a dedicated team. Never open-ended hourly billing.
+              - generic [ref=e1162]:
+                - term [ref=e1163]: What is the track record?
+                - definition [ref=e1164]: 40+ client ventures shipped, and 100% Job Success on Upwork across 7,155 hours.
+        - generic [ref=e1167]:
+          - generic [ref=e1168]:
+            - generic [ref=e1169]:
+              - generic [ref=e1170]: The Techdome framework
+              - heading "Idea to paying customers in eight weeks." [level=2] [ref=e1171]:
+                - generic [ref=e1172]: Idea
+                - generic [ref=e1173]: to
+                - generic [ref=e1174]: paying
+                - generic [ref=e1175]: customers
+                - generic [ref=e1176]: in
+                - generic [ref=e1177]: eight
+                - generic [ref=e1178]: weeks.
+              - paragraph [ref=e1179]: A disciplined, engineering-first sequence built to kill technical risk early, lock compliance before it becomes expensive, and ship production software on a date you can plan around.
+            - link "Deep dive into the studio" [ref=e1181] [cursor=pointer]:
+              - /url: /studio
+          - generic [ref=e1190]:
+            - button "01 De-Risk & Architecture Week 1" [pressed] [ref=e1191] [cursor=pointer]:
+              - generic [ref=e1196]: "01"
+              - generic [ref=e1197]: De-Risk & Architecture
+              - generic [ref=e1198]: Week 1
+            - button "02 Foundation & Core Engine Week 2–3" [ref=e1202] [cursor=pointer]:
+              - generic [ref=e1208]: "02"
+              - generic [ref=e1209]: Foundation & Core Engine
+              - generic [ref=e1210]: Week 2–3
+            - button "03 Full-Stack Integration Week 4–6" [ref=e1214] [cursor=pointer]:
+              - generic [ref=e1218]: "03"
+              - generic [ref=e1219]: Full-Stack Integration
+              - generic [ref=e1220]: Week 4–6
+            - button "04 Security, QA & Compliance Week 7" [ref=e1224] [cursor=pointer]:
+              - generic [ref=e1229]: "04"
+              - generic [ref=e1230]: Security, QA & Compliance
+              - generic [ref=e1231]: Week 7
+            - button "05 Production Launch & Handover Week 8+" [ref=e1235] [cursor=pointer]:
+              - generic [ref=e1242]: "05"
+              - generic [ref=e1243]: Production Launch & Handover
+              - generic [ref=e1244]: Week 8+
+          - generic [ref=e1249]:
+            - generic [ref=e1250]:
+              - generic [ref=e1251]:
+                - generic [ref=e1252]: Phase 01
+                - generic [ref=e1253]: Week 1
+              - heading "De-Risk & Architecture" [level=3] [ref=e1254]
+              - paragraph [ref=e1255]: We audit technical feasibility, lock compliance requirements (HIPAA/SOC2), design relational database models, and create interactive UX wireframes.
+            - generic [ref=e1256]:
+              - generic [ref=e1257]: You receive
+              - paragraph [ref=e1258]: System Architecture, Data Schema & Risk Matrix
+        - generic [ref=e1260]:
+          - generic [ref=e1261]:
+            - generic [ref=e1262]:
+              - generic [ref=e1263]: Institutional Automation Architecture
+              - heading "Automation that survives contact with production." [level=2] [ref=e1265]:
+                - generic [ref=e1266]: Automation
+                - generic [ref=e1267]: that
+                - generic [ref=e1268]: survives
+                - generic [ref=e1269]: contact
+                - generic [ref=e1270]: with
+                - generic [ref=e1271]: production.
+              - paragraph [ref=e1273]: "Most automation consultancies build fragile scripts that fail under load. Techdome’s practice is led directly by Rahul Joshi — verified #1 creator across the global n8n ecosystem with 334 production workflow blueprints that enterprises deploy."
+            - generic [ref=e1274]:
+              - link "n8n Verify on n8n.io" [ref=e1275] [cursor=pointer]:
+                - /url: https://n8n.io/creators/rahul08/
+                - img "n8n" [ref=e1276]
+                - generic [ref=e1278]: Verify on n8n.io
+              - link "Explore Automation Hub" [ref=e1283] [cursor=pointer]:
+                - /url: /automation
+          - generic [ref=e1289]:
+            - generic [ref=e1290]:
+              - 'img "Rahul Joshi — CEO at Techdome & #1 Verified n8n Creator" [ref=e1292]'
+              - generic [ref=e1293]:
+                - generic [ref=e1294]:
+                  - generic [ref=e1295]: Rahul Joshi
+                  - img "Verified n8n Creator" [ref=e1296]
+                  - link "@rahul08" [ref=e1299] [cursor=pointer]:
+                    - /url: https://n8n.io/creators/rahul08/
+                  - generic [ref=e1300]:
+                    - img "n8n" [ref=e1301]
+                    - text: Official n8n Ambassador
+                  - generic [ref=e1303]: "#1 Global Creator on n8n.io"
+                - paragraph [ref=e1304]: CEO & Lead Systems Architect • 334 Verified Blueprints Published on n8n.io
+            - generic [ref=e1305]:
+              - generic [ref=e1306]:
+                - generic [ref=e1307]: "334"
+                - generic [ref=e1308]: Workflow Templates
+              - generic [ref=e1310]:
+                - generic [ref=e1311]: 80%
+                - generic [ref=e1312]: Workload Cut
+              - generic [ref=e1314]:
+                - generic [ref=e1315]: 0%
+                - generic [ref=e1316]: Vendor Lock-In
+          - generic [ref=e1318]:
+            - generic [ref=e1319]:
+              - generic [ref=e1325]:
+                - img "n8n" [ref=e1326]
+                - generic [ref=e1328]: production-pipeline.n8n.cluster
+              - generic [ref=e1329]:
+                - generic [ref=e1330]: "Queue Mode: Redis Cluster Active"
+                - generic [ref=e1332]: "|"
+                - generic [ref=e1333]: Zero Data Retention • Self-Hosted
+            - 'img "An n8n workflow: a webhook trigger normalises input, branches to a GraphRAG memory engine and a CRM sync, then out to a voice agent and WhatsApp, and finally to an immutable audit log." [ref=e1337]':
+              - generic [ref=e1351]:
+                - generic [ref=e1354]: Webhook
+                - generic [ref=e1355]: trigger
+              - generic [ref=e1356]:
+                - generic [ref=e1359]: Normalise
+                - generic [ref=e1360]: function
+              - generic [ref=e1361]:
+                - generic [ref=e1364]: GraphRAG
+                - generic [ref=e1365]: Apache AGE
+              - generic [ref=e1366]:
+                - generic [ref=e1369]: CRM sync
+                - generic [ref=e1370]: bi-directional
+              - generic [ref=e1371]:
+                - generic [ref=e1374]: Voice agent
+                - generic [ref=e1375]: Multilingual
+              - generic [ref=e1376]:
+                - generic [ref=e1379]: WhatsApp
+                - generic [ref=e1380]: Business API
+              - generic [ref=e1381]:
+                - generic [ref=e1384]: Audit log
+                - generic [ref=e1385]: immutable
+            - generic [ref=e1386]:
+              - generic [ref=e1387]:
+                - generic [ref=e1388]: Engine Concurrency
+                - text: 32x Parallel Workers
+              - generic [ref=e1389]:
+                - generic [ref=e1390]: Failover Protection
+                - text: Automated DLQ Replay
+              - generic [ref=e1391]:
+                - generic [ref=e1392]: Context Memory
+                - text: Apache AGE + pgvector
+              - generic [ref=e1393]:
+                - generic [ref=e1394]: Security Boundary
+                - text: HashiCorp Vault KMS
+          - generic [ref=e1395]:
+            - generic [ref=e1396]:
+              - heading "Self-Hosted Queue Mode" [level=3] [ref=e1401]
+              - paragraph [ref=e1402]: Horizontal worker containers scaling across private Kubernetes clusters. Webhooks acknowledge in under 50ms with 202 Accepted, eliminating dropped payloads under sudden traffic spikes.
+            - generic [ref=e1403]:
+              - heading "GraphRAG Context Memory" [level=3] [ref=e1409]
+              - paragraph [ref=e1410]: Entity-relationship mapping on Apache AGE paired with PostgreSQL pgvector embeddings. Agents preserve multi-turn customer history and business logic without runaway token costs.
+            - generic [ref=e1411]:
+              - heading "Deterministic Dead-Letter DLQ" [level=3] [ref=e1416]
+              - paragraph [ref=e1417]: Every mission-critical pipeline includes automated error triggers routing to DLQs with instant Slack alerts, audit traces, and idempotent single-click payload replay.
+          - generic [ref=e1419]:
+            - generic [ref=e1420]:
+              - generic [ref=e1421]: Verified Production Deployments Archive
+              - generic [ref=e1422]: Zero SaaS Lock-In • 100% Client-Owned
+            - generic [ref=e1423]:
+              - generic [ref=e1424]:
+                - generic [ref=e1425]: "01"
+                - generic [ref=e1426]: US Mortgage Banking
+                - generic [ref=e1427]: Underwriting pipeline & automated appraisal ingestion
+                - generic [ref=e1428]: 80% workload cut (48h → 12m)
+              - generic [ref=e1429]:
+                - generic [ref=e1430]: "02"
+                - generic [ref=e1431]: Canadian Clinic Network
+                - generic [ref=e1432]: Zero-data-retention HIPAA clinical intake & SOAP notes
+                - generic [ref=e1433]: 2-Day mobilization
+              - generic [ref=e1434]:
+                - generic [ref=e1435]: "03"
+                - generic [ref=e1436]: National Insurance Brokerage
+                - generic [ref=e1437]: Policy renewal queues, e-signatures & ledger sync
+                - generic [ref=e1438]: 48-Hr cutover
+              - generic [ref=e1439]:
+                - generic [ref=e1440]: "04"
+                - generic [ref=e1441]: Gulf Travel-Tech Platform
+                - generic [ref=e1442]: Autonomous multilingual voice agents & WhatsApp API
+                - generic [ref=e1443]: 4-Day delivery
+        - generic [ref=e1446]:
+          - generic [ref=e1450]:
+            - generic [ref=e1451]:
+              - img "The entire Techdome engineering team gathering" [ref=e1452]
+              - generic [ref=e1453]:
+                - img "Techdome" [ref=e1454]
+                - generic [ref=e1455]: Techdome Collective
+            - generic [ref=e1456]:
+              - generic [ref=e1457]:
+                - img "Rahul Joshi — Chief Executive Officer" [ref=e1459]
+                - generic [ref=e1460]:
+                  - generic [ref=e1461]: Rahul Joshi
+                  - generic [ref=e1462]: CEO
+              - generic [ref=e1463]:
+                - img "Gaurav Chouhan — Chief Technology Officer" [ref=e1465]
+                - generic [ref=e1466]:
+                  - generic [ref=e1467]: Gaurav Chouhan
+                  - generic [ref=e1468]: CTO
+            - generic [ref=e1469]: The team
+          - generic [ref=e1472]:
+            - generic [ref=e1473]: Who builds it
+            - heading "Engineering execution over pitch decks." [level=2] [ref=e1475]:
+              - generic [ref=e1476]: Engineering
+              - generic [ref=e1477]: execution
+              - generic [ref=e1478]: over
+              - generic [ref=e1479]: pitch
+              - generic [ref=e1480]: decks.
+            - generic [ref=e1482]:
+              - paragraph [ref=e1483]: Techdome was founded in 2020 by Rahul Joshi to give technical founders an engineering partner that writes code alongside them rather than billing hours around them.
+              - paragraph [ref=e1484]:
+                - text: Today a
+                - strong [ref=e1485]: 110-person team, 80+ engineers
+                - text: of systems architects, full-stack engineers and automation leads builds our own products and co-founds ventures alongside domain operators.
+            - generic [ref=e1487]:
+              - text: “We’re known as the tech doctors — diagnosing and solving the most complex software challenges to empower businesses with durable, production-grade technology.”
+              - generic [ref=e1488]: — Rahul Joshi, Chief Executive Officer
+            - list [ref=e1490]:
+              - listitem [ref=e1491]:
+                - generic [ref=e1497]:
+                  - generic [ref=e1498]:
+                    - generic [ref=e1499]: Techdome Inc.
+                    - generic [ref=e1500]: Delaware, USA
+                  - paragraph [ref=e1501]: US contracting, IP jurisdiction and investor relations
+              - listitem [ref=e1502]:
+                - generic [ref=e1507]:
+                  - generic [ref=e1508]:
+                    - generic [ref=e1509]: Techdome FZ-LLC
+                    - generic [ref=e1510]: Dubai, UAE
+                  - paragraph [ref=e1511]: MENA partnerships, public sector and travel-tech
+              - listitem [ref=e1512]:
+                - generic [ref=e1518]:
+                  - generic [ref=e1519]:
+                    - generic [ref=e1520]: Techdome Solutions Pvt Ltd
+                    - generic [ref=e1521]: India
+                  - paragraph [ref=e1522]: 110-person team, 80+ engineers
+            - paragraph [ref=e1524]: 4–6 hours of daily overlap with US and European working hours.
+            - generic [ref=e1526]:
+              - generic [ref=e1527]: Who you would work with
+              - generic [ref=e1528]:
+                - generic [ref=e1529]:
+                  - generic "Chief Executive Officer" [ref=e1530]:
+                    - img "Rahul Joshi — Chief Executive Officer at Techdome" [ref=e1531]
+                  - generic "Chief Technology Officer" [ref=e1532]:
+                    - img "Gaurav Chouhan — Chief Technology Officer at Techdome" [ref=e1533]
+                - link "Meet the studio" [ref=e1534] [cursor=pointer]:
+                  - /url: /about
+        - generic [ref=e1540]:
+          - generic [ref=e1542]:
+            - generic [ref=e1543]: The Register
+            - heading "We hold a book of ventures, not a client list." [level=2] [ref=e1545]:
+              - generic [ref=e1546]: We
+              - generic [ref=e1547]: hold
+              - generic [ref=e1548]: a
+              - generic [ref=e1549]: book
+              - generic [ref=e1550]: of
+              - generic [ref=e1551]: ventures,
+              - generic [ref=e1552]: not
+              - generic [ref=e1553]: a
+              - generic [ref=e1554]: client
+              - generic [ref=e1555]: list.
+            - paragraph [ref=e1557]: 8 products built with our own capital and pods. 63 founder ventures engineered under NDA and anonymised by default.
+          - tablist "Filter ventures by track" [ref=e1560]:
+            - tab "All ventures" [selected] [ref=e1561]
+            - tab "Our capital" [ref=e1562]
+            - tab "Founder ventures" [ref=e1563]
+          - generic [ref=e1564]:
+            - 'link "01 Sparrow origami bird logo Sparrow Our venture Open-source API testing, mocking and debugging suite Developer Tools #4 ×2" [ref=e1566] [cursor=pointer]':
+              - /url: /products/sparrow
+              - generic [ref=e1567]:
+                - generic [ref=e1568]:
+                  - generic [ref=e1569]:
+                    - generic [ref=e1570]: "01"
+                    - generic [ref=e1571]:
+                      - img "Sparrow origami bird logo" [ref=e1572]
+                      - heading "Sparrow" [level=3] [ref=e1580]
+                  - generic [ref=e1581]: Our venture
+                - paragraph [ref=e1582]: Open-source API testing, mocking and debugging suite
+              - generic [ref=e1583]:
+                - generic [ref=e1584]: Developer Tools
+                - generic [ref=e1585]: "#4 ×2"
+            - link "02 JustInterview.ai JustInterview.ai Our venture AI technical screening and video interviewing AI & HR Tech 110 People" [ref=e1591] [cursor=pointer]:
+              - /url: /products/justinterview-ai
+              - generic [ref=e1592]:
+                - generic [ref=e1593]:
+                  - generic [ref=e1594]:
+                    - generic [ref=e1595]: "02"
+                    - generic [ref=e1596]:
+                      - img "JustInterview.ai" [ref=e1597]
+                      - heading "JustInterview.ai" [level=3] [ref=e1598]
+                  - generic [ref=e1599]: Our venture
+                - paragraph [ref=e1600]: AI technical screening and video interviewing
+              - generic [ref=e1601]:
+                - generic [ref=e1602]: AI & HR Tech
+                - generic [ref=e1603]: 110 People
+            - 'link "03 CiteXL CiteXL Our venture AI visibility and SEO: get cited by AI engines Marketing & SEO 5" [ref=e1609] [cursor=pointer]':
+              - /url: /products/citexl
+              - generic [ref=e1610]:
+                - generic [ref=e1611]:
+                  - generic [ref=e1612]:
+                    - generic [ref=e1613]: "03"
+                    - generic [ref=e1614]:
+                      - img "CiteXL" [ref=e1615]
+                      - heading "CiteXL" [level=3] [ref=e1616]
+                  - generic [ref=e1617]: Our venture
+                - paragraph [ref=e1618]: "AI visibility and SEO: get cited by AI engines"
+              - generic [ref=e1619]:
+                - generic [ref=e1620]: Marketing & SEO
+                - generic [ref=e1621]: "5"
+            - link "04 Saral Funding brand logo mark Saral Funding Our venture Digital Loan Enablement & Intelligent Credit Advisory Platform Fintech & Credit Tech Up to 50% faster" [ref=e1627] [cursor=pointer]:
+              - /url: /products/saral-funding
+              - generic [ref=e1628]:
+                - generic [ref=e1629]:
+                  - generic [ref=e1630]:
+                    - generic [ref=e1631]: "04"
+                    - generic [ref=e1632]:
+                      - img "Saral Funding brand logo mark" [ref=e1633]
+                      - heading "Saral Funding" [level=3] [ref=e1637]
+                  - generic [ref=e1638]: Our venture
+                - paragraph [ref=e1639]: Digital Loan Enablement & Intelligent Credit Advisory Platform
+              - generic [ref=e1640]:
+                - generic [ref=e1641]: Fintech & Credit Tech
+                - generic [ref=e1642]: Up to 50% faster
+            - link "05 Aether AI Aether Voice Our venture Conversational voice AI agents AI & Voice Agents Under 30s" [ref=e1648] [cursor=pointer]:
+              - /url: /products/aether-voice
+              - generic [ref=e1649]:
+                - generic [ref=e1650]:
+                  - generic [ref=e1651]:
+                    - generic [ref=e1652]: "05"
+                    - generic [ref=e1653]:
+                      - img "Aether AI" [ref=e1654]
+                      - heading "Aether Voice" [level=3] [ref=e1655]
+                  - generic [ref=e1656]: Our venture
+                - paragraph [ref=e1657]: Conversational voice AI agents
+              - generic [ref=e1658]:
+                - generic [ref=e1659]: AI & Voice Agents
+                - generic [ref=e1660]: Under 30s
+            - link "06 Catalyst brand mark Catalyst Our venture AI-powered industrial intelligence platform Industrial AI & Manufacturing EV & Mobility Infra" [ref=e1666] [cursor=pointer]:
+              - /url: /products/catalyst
+              - generic [ref=e1667]:
+                - generic [ref=e1668]:
+                  - generic [ref=e1669]:
+                    - generic [ref=e1670]: "06"
+                    - generic [ref=e1671]:
+                      - img "Catalyst brand mark" [ref=e1672]
+                      - heading "Catalyst" [level=3] [ref=e1676]
+                  - generic [ref=e1677]: Our venture
+                - paragraph [ref=e1678]: AI-powered industrial intelligence platform
+              - generic [ref=e1679]:
+                - generic [ref=e1680]: Industrial AI & Manufacturing
+                - generic [ref=e1681]: EV & Mobility Infra
+          - button "+65 Show 65 more ventures" [ref=e1687]:
+            - generic [ref=e1688]: "+65"
+            - generic [ref=e1689]: Show 65 more ventures
+          - generic [ref=e1692]:
+            - paragraph [ref=e1693]: Founder ventures are anonymised by default under non-disclosure agreements to protect proprietary IP and commercial roadmaps.
+            - link "Read the full case studies" [ref=e1694] [cursor=pointer]:
+              - /url: /work
+        - region [ref=e1699]:
+          - generic [ref=e1700]:
+            - generic [ref=e1701]:
+              - paragraph [ref=e1702]: Software development and AI consultancy
+              - heading "A software development and AI consultancy company that ships its own products too." [level=2] [ref=e1703]
+              - paragraph [ref=e1704]: "Teams comparing software development companies usually compare the same few things: who writes the code, what they have shipped, and who owns the result. Here is how Techdome answers each one."
+            - generic [ref=e1705]:
+              - generic [ref=e1706]:
+                - heading "Software development services from one global team" [level=3] [ref=e1707]
+                - paragraph [ref=e1708]: Techdome Solutions is an AI consultancy, venture studio and software development company with engineering teams in India and entities in the US and the UAE. It has shipped software since 2020 and has a 110-person team, of which more than 80 are full-time in-house engineers, architects and QA specialists.
+                - paragraph [ref=e1709]: The software development services cover custom software development, web and mobile apps, AI and workflow automation, and software testing. Engineers overlap four to six hours a day with US and European teams.
+              - generic [ref=e1710]:
+                - heading "How to choose the right software development partner" [level=3] [ref=e1711]
+                - paragraph [ref=e1712]: "A software development partnership works when you can check the answers before you sign. Ask any company on your shortlist these five questions:"
+                - list [ref=e1713]:
+                  - listitem [ref=e1714]: "Who writes the code: employees, or subcontractors you never meet?"
+                  - listitem [ref=e1715]: Can you see work that is in production, with the problem and the result?
+                  - listitem [ref=e1716]: Who owns the code and the repository when a milestone is paid?
+                  - listitem [ref=e1717]: How are changes priced once the scope moves?
+                  - listitem [ref=e1718]: "What happens after launch: support, monitoring, a retainer, or nothing?"
+              - generic [ref=e1719]:
+                - heading "A product development company, not only a vendor" [level=3] [ref=e1720]
+                - paragraph [ref=e1721]: Techdome builds its own software as well as yours. Sparrow (an open-source API testing suite), JustInterview.ai (technical screening) and Aether Voice (low-latency voice agents) are all shipped and run by our engineers. That is why we can tell a startup what a product will cost to run, not only to build.
+                - paragraph [ref=e1722]: Client work is delivered as fixed-scope sprints from $8,000 or as dedicated engineering pods, and the client owns the code and repository once a milestone is complete.
+              - generic [ref=e1723]:
+                - heading "The technology stack" [level=3] [ref=e1724]
+                - paragraph [ref=e1725]: Software applications are built mostly on TypeScript and Next.js for the web, Rust where performance matters, PostgreSQL for data, and n8n for workflow automation. We pick the technical stack for the product, not the other way round, and we write the choice down in the architecture week so your next engineer can read it.
+        - generic [ref=e1728]:
+          - generic [ref=e1730]:
+            - generic [ref=e1731]: Security & regulatory posture
+            - heading "Compliance from day zero." [level=2] [ref=e1733]:
+              - generic [ref=e1734]: Compliance
+              - generic [ref=e1735]: from
+              - generic [ref=e1736]: day
+              - generic [ref=e1737]: zero.
+            - paragraph [ref=e1739]: We build architectures that pass healthcare, financial and government security review on first submission — because retrofitting compliance is where budgets die.
+          - generic [ref=e1740]:
+            - generic [ref=e1742]:
+              - generic [ref=e1743]:
+                - heading "HIPAA & BAA Architecture" [level=3] [ref=e1744]
+                - img "HIPAA Compliant" [ref=e1746]
+              - paragraph [ref=e1753]: Day-zero end-to-end data encryption in transit and at rest, automated audit trails, role-based tenant isolation, and formal Business Associate Agreements.
+              - text: Healthcare Compliance
+            - generic [ref=e1755]:
+              - heading "PCI-DSS Payment Security" [level=3] [ref=e1757]
+              - paragraph [ref=e1762]: Zero-trust tokenized payment processing architectures ensuring sensitive credit card numbers never touch raw backend servers.
+              - text: Fintech Standard
+            - generic [ref=e1764]:
+              - heading "WCAG 2.2 AA & EN 301 549" [level=3] [ref=e1766]
+              - paragraph [ref=e1771]: Rigorous digital accessibility testing against international standards including screen reader compatibility and live testing with People of Determination.
+              - text: Universal Accessibility
+            - generic [ref=e1773]:
+              - generic [ref=e1774]:
+                - heading "ISO & DPIIT Accredited" [level=3] [ref=e1775]
+                - generic [ref=e1776]:
+                  - img "ISO Accredited" [ref=e1777]
+                  - img "DPIIT Recognized" [ref=e1783]:
+                    - generic [ref=e1788]: DPIIT
+                    - generic [ref=e1789]: GOVT. OF INDIA
+              - paragraph [ref=e1790]: Formally recognized and accredited organizational processes adhering to international quality management and security standards.
+              - text: Certified Quality
+            - generic [ref=e1792]:
+              - generic [ref=e1793]:
+                - heading "Microsoft for Startups, Level 4" [level=3] [ref=e1794]
+                - generic [ref=e1795]:
+                  - img "Microsoft" [ref=e1796]
+                  - img "AWS" [ref=e1801]
+              - paragraph [ref=e1804]: Direct partner access to enterprise tier cloud credits, architectural reviews, and prioritized compute pipelines.
+              - text: Cloud Tier 1
+            - generic [ref=e1806]:
+              - heading "US (Delaware) & Dubai Entities" [level=3] [ref=e1808]
+              - paragraph [ref=e1813]: Direct international contracting, enforceable IP assignments, standard US master services agreements, and 4–6 hours daily US working overlap.
+              - text: Global Contracting
+            - generic [ref=e1815]:
+              - generic [ref=e1816]:
+                - heading "GDPR-Aligned Architecture" [level=3] [ref=e1817]
+                - img "GDPR Aligned" [ref=e1819]
+              - paragraph [ref=e1825]: Data minimization by design, right-to-erasure workflows, and EU/UK data-residency options built into the schema from day zero, not retrofitted after a client review.
+              - text: UK & EU Data Standard
+        - generic [ref=e1828]:
+          - generic [ref=e1830]:
+            - generic [ref=e1831]: Straight answers
+            - heading "What buyers ask before they engage." [level=2] [ref=e1833]:
+              - generic [ref=e1834]: What
+              - generic [ref=e1835]: buyers
+              - generic [ref=e1836]: ask
+              - generic [ref=e1837]: before
+              - generic [ref=e1838]: they
+              - generic [ref=e1839]: engage.
+            - paragraph [ref=e1841]: On the studio model, pod structure, pricing, IP and compliance.
+          - generic [ref=e1843]:
+            - generic [ref=e1844]:
+              - heading [level=3] [ref=e1845]:
+                - button "How does Techdome differ from a traditional software dev agency?" [expanded] [ref=e1846]
+              - region [ref=e1852]:
+                - paragraph [ref=e1854]: Traditional dev agencies forward resumes or build generic spec work without skin in the game. Techdome is a venture studio. We fund and build our own software ventures (Sparrow, JustInterview.ai, Aether Voice, ARC) using the exact same engineering pods and Blueprint we deploy for client ventures. We co-own technical risk and build for long-term production survival.
+            - generic [ref=e1855]:
+              - heading [level=3] [ref=e1856]:
+                - button "Why are client projects anonymized on your website?" [ref=e1857]
+              - paragraph [ref=e1862]: We respect our client founders and enterprise partners. Many of our ventures operate under strict non-disclosure agreements or are actively raising capital in stealth. We let defensible architectural outcomes, verifiable platform statistics ($300K+ on Upwork with 100% Job Success), and our own shipped products serve as our proof.
+            - generic [ref=e1863]:
+              - heading [level=3] [ref=e1864]:
+                - button "How quickly can a Dedicated Engineering Pod start working?" [ref=e1865]
+              - paragraph [ref=e1870]: Our 110-person engineering team is internal and screened on our own JustInterview.ai platform. That lets us assemble a dedicated pod and embed it into your Slack and sprint cycle in under 2 weeks. If any engineer is mismatched, a guaranteed 2-week replacement policy applies.
+            - generic [ref=e1871]:
+              - heading [level=3] [ref=e1872]:
+                - button "What is your n8n and automation credential?" [ref=e1873]
+              - paragraph [ref=e1878]: Techdome holds top global rankings in n8n automation expertise and hosts regular community technical sessions. We have delivered enterprise workflows for mortgage lenders, healthcare clinics, and AI startups, cutting manual back-office workloads by up to 80%.
+            - generic [ref=e1879]:
+              - heading [level=3] [ref=e1880]:
+                - button "What engagement models and pricing structures do you offer?" [ref=e1881]
+              - paragraph [ref=e1886]: We offer two commercial structures. First, Dedicated Engineering Pods on a transparent monthly retainer. Second, Fixed-Scope Milestone Sprints starting from $8,000 for rapid prototypes, GraphRAG builds, and CRM migrations. We provide fixed timelines and zero scope creep.
+            - generic [ref=e1887]:
+              - heading [level=3] [ref=e1888]:
+                - button "How do you handle intellectual property (IP) and data compliance?" [ref=e1889]
+              - paragraph [ref=e1894]: All intellectual property, code repositories, and infrastructure provisioned during client engagements belong 100% to the client upon milestone payment. We contract under standard US (Delaware) and UAE entities and build HIPAA and SOC2-compliant architectures from day zero.
+            - generic [ref=e1895]:
+              - heading [level=3] [ref=e1896]:
+                - button "What happens during the 30-minute architecture scoping call?" [ref=e1897]
+              - paragraph [ref=e1902]: You speak directly with Rahul Joshi or a principal systems architect. We review your current codebase, architectural bottlenecks, timeline, and compliance needs. You leave with a concrete technical assessment, recommended pod shape, and preliminary sprint scope — zero sales pitch.
+            - generic [ref=e1903]:
+              - heading [level=3] [ref=e1904]:
+                - button "Why choose self-hosted n8n over Zapier or Make for enterprise workloads?" [ref=e1905]
+              - paragraph [ref=e1910]: Self-hosted n8n eliminates unpredictable per-task bills, saving thousands each month. It keeps sensitive customer data inside your private VPC for HIPAA and SOC2 compliance. It also supports Redis Queue mode for hundreds of concurrent executions with zero dropped webhooks.
+            - generic [ref=e1911]:
+              - heading [level=3] [ref=e1912]:
+                - button "How do you prevent data loss when external APIs fail or rate-limit?" [ref=e1913]
+              - paragraph [ref=e1918]: Every enterprise automation flow we build includes Dead-Letter Queues (DLQs) and exponential backoff retries. Error-trigger sub-workflows alert on-call teams via Slack or PagerDuty while preserving unprocessed payloads for idempotent one-click replay.
+            - generic [ref=e1919]:
+              - heading [level=3] [ref=e1920]:
+                - button "How quickly can an automation sprint be deployed into production?" [ref=e1921]
+              - paragraph [ref=e1926]: Our fixed-scope automation sprints typically deliver production-ready workflows within 2 to 4 weeks. This includes audit, webhook gateway hardening, Redis queue deployment, monitoring integration, and full operational documentation.
+            - generic [ref=e1927]:
+              - heading [level=3] [ref=e1928]:
+                - button "How to choose a custom software development partner for startups?" [ref=e1929]
+              - paragraph [ref=e1934]: Choose a partner that builds their own products, which proves technical rigor. Look for transparent milestone pricing without open-ended hourly billing and a guaranteed 4–6 hours of daily US/EU overlap. Ask for verified third-party records, such as $300K+ with 100% Job Success on Upwork.
+            - generic [ref=e1935]:
+              - heading [level=3] [ref=e1936]:
+                - button "What is the difference between IT staff augmentation and outsourcing?" [ref=e1937]
+              - paragraph [ref=e1942]: In traditional project outsourcing, you hand off a spec with little visibility into day-to-day code. In staff augmentation, dedicated senior engineers (React, Node.js, Python, DevOps) embed directly into your Slack, Git repos, and daily standups under your technical leadership.
+            - generic [ref=e1943]:
+              - heading [level=3] [ref=e1944]:
+                - button "How long does it take to build an MVP from scratch?" [ref=e1945]
+              - paragraph [ref=e1950]: Using Techdome’s 5-step Blueprint, an enterprise-grade SaaS MVP is architected, developed, tested, and launched to production in 8 weeks with locked deliverables and zero hourly rate creep.
+        - generic [ref=e1955]:
+          - generic [ref=e1956]:
+            - generic [ref=e1957]: Start a conversation
+            - heading "Where is your team still doing this by hand?" [level=2] [ref=e1959]:
+              - generic [ref=e1960]: Where
+              - generic [ref=e1961]: is
+              - generic [ref=e1962]: your
+              - generic [ref=e1963]: team
+              - generic [ref=e1964]: still
+              - generic [ref=e1965]: doing
+              - generic [ref=e1966]: this
+              - generic [ref=e1967]: by
+              - generic [ref=e1968]: hand?
+            - paragraph [ref=e1970]: Whether it's co-founding a venture from a blank repo, embedding a senior pod, or automating the back office — bring us the architecture problem and we'll tell you honestly whether we're the right team for it.
+            - generic [ref=e1972]:
+              - link "Start a conversation" [ref=e1973] [cursor=pointer]:
+                - /url: /contact
+              - link "rahul.joshi@techdome.net.in" [ref=e1979] [cursor=pointer]:
+                - /url: mailto:rahul.joshi@techdome.net.in
+          - generic [ref=e1985]:
+            - generic [ref=e1986]: What you get either way
+            - list [ref=e1987]:
+              - listitem [ref=e1988]:
+                - generic [ref=e1992]: You talk to a senior architect, not an account manager
+              - listitem [ref=e1993]:
+                - generic [ref=e1997]: 24-hour response on any scoped request
+              - listitem [ref=e1998]:
+                - generic [ref=e2001]: Mutual NDA and IP assignment as standard
+  - contentinfo [ref=e2002]:
+    - generic [ref=e2003]:
+      - generic [ref=e2005]:
+        - generic [ref=e2006]:
+          - heading "Subscribe to our newsletter" [level=2] [ref=e2011]
+          - paragraph [ref=e2012]: Bi-weekly architectural breakdowns, system design notes and engineering insights.
+        - generic [ref=e2015]:
+          - generic [ref=e2016]:
+            - textbox "Enter your work email" [ref=e2018]
+            - button "Subscribe" [ref=e2019] [cursor=pointer]
+          - generic [ref=e2021] [cursor=pointer]:
+            - checkbox "I agree to receive updates from Techdome. I can unsubscribe at any time." [ref=e2022]
+            - generic [ref=e2023]: I agree to receive updates from Techdome. I can unsubscribe at any time.
+          - generic [ref=e2025]:
+            - text: Every other Monday. Unsubscribe anytime.
+            - link "Privacy Notice" [ref=e2026] [cursor=pointer]:
+              - /url: /privacy
+      - generic [ref=e2027]:
+        - generic [ref=e2028]:
+          - link "Techdome Product venture studio" [ref=e2029] [cursor=pointer]:
+            - /url: /
+            - img "Techdome" [ref=e2030]
+            - generic [ref=e2031]: Product venture studio
+          - paragraph [ref=e2032]: "We build software ventures two ways: our own products, and yours. Senior engineering pods, a proven blueprint, and production AI automation."
+          - link "Book a 30-minute call" [ref=e2033] [cursor=pointer]:
+            - /url: /contact
+          - generic [ref=e2037]:
+            - link "WhatsApp" [ref=e2038] [cursor=pointer]:
+              - /url: /go/whatsapp
+            - link "+91 9652049922" [ref=e2042] [cursor=pointer]:
+              - /url: tel:+919652049922
+          - link "Techdome, 3rd floor, 91springboard, Laxmi Cyber City, Whitefields, Kondapur, HITEC City, Hyderabad, Telangana 500084" [ref=e2047] [cursor=pointer]:
+            - /url: https://www.google.com/maps/search/?api=1&query=17.45731%2C78.36569
+          - generic [ref=e2052]:
+            - link "Upwork $300K+ · 100% Upwork" [ref=e2053] [cursor=pointer]:
+              - /url: https://www.upwork.com/agencies/techdome
+              - img "Upwork" [ref=e2054]
+              - generic [ref=e2056]: $300K+ · 100% Upwork
+            - link [ref=e2057] [cursor=pointer]:
+              - /url: https://clutch.co/profile/techdome
+              - img "Clutch verified agency profile" [ref=e2058]
+              - generic [aria-hidden] [ref=e2059]: Clutch
+        - generic [ref=e2060]:
+          - navigation "Services" [ref=e2061]:
+            - heading [level=2] [ref=e2062]:
+              - link "Services" [ref=e2063] [cursor=pointer]:
+                - /url: /services
+            - list [ref=e2067]:
+              - listitem [ref=e2068]:
+                - link "Venture Studio" [ref=e2069] [cursor=pointer]:
+                  - /url: /studio
+              - listitem [ref=e2071]:
+                - link "Techdome Ventures (fund)" [ref=e2072] [cursor=pointer]:
+                  - /url: /ventures
+              - listitem [ref=e2074]:
+                - link "MVP development" [ref=e2075] [cursor=pointer]:
+                  - /url: /studio#mvp
+              - listitem [ref=e2077]:
+                - link "Staff Augmentation" [ref=e2078] [cursor=pointer]:
+                  - /url: /staff-augmentation
+              - listitem [ref=e2080]:
+                - link "Hire React developers" [ref=e2081] [cursor=pointer]:
+                  - /url: /staff-augmentation#role-react-nextjs
+              - listitem [ref=e2083]:
+                - link "Hire Node.js developers" [ref=e2084] [cursor=pointer]:
+                  - /url: /staff-augmentation#role-nodejs-backend
+              - listitem [ref=e2086]:
+                - link "Techdome Automation (n8n & AI) Moat" [ref=e2087] [cursor=pointer]:
+                  - /url: /automation
+                  - generic [ref=e2088]: Techdome Automation (n8n & AI)
+                  - generic [ref=e2089]: Moat
+              - listitem [ref=e2090]:
+                - link "GCC Services" [ref=e2091] [cursor=pointer]:
+                  - /url: /gcc
+              - listitem [ref=e2093]:
+                - link "Pricing" [ref=e2094] [cursor=pointer]:
+                  - /url: /pricing
+              - listitem [ref=e2096]:
+                - link "AI voice agents" [ref=e2097] [cursor=pointer]:
+                  - /url: /automation#ai-voice-agents
+          - navigation "Industries" [ref=e2099]:
+            - heading [level=2] [ref=e2100]:
+              - link "Industries" [ref=e2101] [cursor=pointer]:
+                - /url: /work
+            - list [ref=e2105]:
+              - listitem [ref=e2106]:
+                - link "Healthcare" [ref=e2107] [cursor=pointer]:
+                  - /url: /industries/healthcare-software-development
+              - listitem [ref=e2109]:
+                - link "Enterprise & ERP" [ref=e2110] [cursor=pointer]:
+                  - /url: /work?domain=Enterprise%20%26%20ERP#case-studies
+              - listitem [ref=e2112]:
+                - link "AI & Automation" [ref=e2113] [cursor=pointer]:
+                  - /url: /work?domain=AI%20%26%20Automation#case-studies
+              - listitem [ref=e2115]:
+                - link "FinTech" [ref=e2116] [cursor=pointer]:
+                  - /url: /work?domain=FinTech#case-studies
+              - listitem [ref=e2118]:
+                - link "Consumer & Marketplace" [ref=e2119] [cursor=pointer]:
+                  - /url: /work?domain=Consumer%20%26%20Marketplace#case-studies
+              - listitem [ref=e2121]:
+                - link "Public Sector" [ref=e2122] [cursor=pointer]:
+                  - /url: /work?domain=Public%20Sector#case-studies
+              - listitem [ref=e2124]:
+                - link "Education" [ref=e2125] [cursor=pointer]:
+                  - /url: /work?domain=EdTech%20%26%20Education#case-studies
+              - listitem [ref=e2127]:
+                - link "Telehealth" [ref=e2128] [cursor=pointer]:
+                  - /url: /industries/telehealth-software-development
+          - navigation "Products" [ref=e2130]:
+            - heading [level=2] [ref=e2131]:
+              - link "Products" [ref=e2132] [cursor=pointer]:
+                - /url: /products
+            - list [ref=e2136]:
+              - listitem [ref=e2137]:
+                - 'link "Sparrow PH #4 ×2" [ref=e2138] [cursor=pointer]':
+                  - /url: /products/sparrow
+                  - generic [ref=e2139]: Sparrow
+                  - generic [ref=e2140]: "PH #4 ×2"
+              - listitem [ref=e2141]:
+                - link "JustInterview.ai" [ref=e2142] [cursor=pointer]:
+                  - /url: /products/justinterview-ai
+              - listitem [ref=e2144]:
+                - link "Saral Funding" [ref=e2145] [cursor=pointer]:
+                  - /url: /products/saral-funding
+              - listitem [ref=e2147]:
+                - link "Geolytics" [ref=e2148] [cursor=pointer]:
+                  - /url: /products/geolytics
+              - listitem [ref=e2150]:
+                - link "Aether Voice" [ref=e2151] [cursor=pointer]:
+                  - /url: /products/aether-voice
+              - listitem [ref=e2153]:
+                - link "Catalyst" [ref=e2154] [cursor=pointer]:
+                  - /url: /products/catalyst
+              - listitem [ref=e2156]:
+                - link "ARC Studio OS" [ref=e2157] [cursor=pointer]:
+                  - /url: /products/arc
+          - navigation "Company" [ref=e2159]:
+            - heading "Company" [level=2] [ref=e2160]
+            - list [ref=e2161]:
+              - listitem [ref=e2162]:
+                - link "About & entities" [ref=e2163] [cursor=pointer]:
+                  - /url: /about
+              - listitem [ref=e2165]:
+                - link "Portfolio" [ref=e2166] [cursor=pointer]:
+                  - /url: /work
+              - listitem [ref=e2168]:
+                - link "Engineering insights" [ref=e2169] [cursor=pointer]:
+                  - /url: /insights
+              - listitem [ref=e2171]:
+                - link "Topics" [ref=e2172] [cursor=pointer]:
+                  - /url: /topics
+              - listitem [ref=e2174]:
+                - link "Glossary" [ref=e2175] [cursor=pointer]:
+                  - /url: /glossary
+              - listitem [ref=e2177]:
+                - link "Free tools" [ref=e2178] [cursor=pointer]:
+                  - /url: /tools
+              - listitem [ref=e2180]:
+                - link "n8n templates" [ref=e2181] [cursor=pointer]:
+                  - /url: /automation/templates
+              - listitem [ref=e2183]:
+                - link "Newsletter" [ref=e2184] [cursor=pointer]:
+                  - /url: /newsletter
+              - listitem [ref=e2186]:
+                - link "Life at Techdome" [ref=e2187] [cursor=pointer]:
+                  - /url: /life-at-techdome
+              - listitem [ref=e2189]:
+                - link "Careers Hiring" [ref=e2190] [cursor=pointer]:
+                  - /url: /careers
+                  - generic [ref=e2191]: Careers
+                  - generic [ref=e2192]: Hiring
+              - listitem [ref=e2193]:
+                - link "FAQ" [ref=e2194] [cursor=pointer]:
+                  - /url: /faq
+      - paragraph [ref=e2196]:
+        - link "Privacy Notice" [ref=e2197] [cursor=pointer]:
+          - /url: /privacy
+        - text: "|"
+        - generic [ref=e2198]: "Grievance Officer: Abhishek Mishra"
+        - text: "|"
+        - link "grievance@techdome.net.in" [ref=e2200] [cursor=pointer]:
+          - /url: mailto:grievance@techdome.net.in
+      - generic [ref=e2201]:
+        - generic [ref=e2202]:
+          - generic [ref=e2203]:
+            - link "Techdome on LinkedIn" [ref=e2204] [cursor=pointer]:
+              - /url: https://www.linkedin.com/company/techdome-solutions
+              - img "LinkedIn" [ref=e2205]
+            - link "Techdome on X" [ref=e2207] [cursor=pointer]:
+              - /url: https://x.com/techdomesolves
+              - img "X (Twitter)" [ref=e2208]
+            - link "Techdome on Instagram" [ref=e2210] [cursor=pointer]:
+              - /url: https://www.instagram.com/techdome.io/
+              - img "Instagram" [ref=e2211]
+            - link "Techdome on GitHub" [ref=e2214] [cursor=pointer]:
+              - /url: https://github.com/techdome-io
+              - img "GitHub" [ref=e2215]
+            - link "Techdome on Facebook" [ref=e2217] [cursor=pointer]:
+              - /url: https://www.facebook.com/techdomesolutions
+              - img "Facebook" [ref=e2218]
+            - link "Techdome on YouTube" [ref=e2220] [cursor=pointer]:
+              - /url: https://www.youtube.com/@automationsbyrahul
+              - img "YouTube" [ref=e2221]
+          - paragraph [ref=e2223]: © 2026 Techdome Solutions. All rights reserved.
+        - navigation "Legal" [ref=e2224]:
+          - link "Privacy Policy" [ref=e2225] [cursor=pointer]:
+            - /url: /privacy
+          - link "Terms of Use" [ref=e2226] [cursor=pointer]:
+            - /url: /terms
+          - link "Cookie Policy" [ref=e2227] [cursor=pointer]:
+            - /url: /cookie-policy
+          - button "Cookie settings" [ref=e2228]
+          - link "Security" [ref=e2229] [cursor=pointer]:
+            - /url: /security
+          - link "Client reviews" [ref=e2230] [cursor=pointer]:
+            - /url: /reviews
+          - link "Sitemap" [ref=e2231] [cursor=pointer]:
+            - /url: /sitemap.xml
+      - generic [ref=e2232]:
+        - generic "ISO Accredited" [ref=e2233]:
+          - img "ISO Accredited" [ref=e2234]
+          - generic [ref=e2240]: ISO
+        - generic "DPIIT Recognized" [ref=e2241]:
+          - img "DPIIT Recognized" [ref=e2242]:
+            - generic [ref=e2247]: DPIIT
+            - generic [ref=e2248]: GOVT. OF INDIA
+          - generic [ref=e2249]: DPIIT
+        - link "Startup Benchmarks":
+          - /url: https://startupbenchmarks.com/product/techdome
+          - img "Startup Benchmarks"
+        - link "Launched on StartupBase":
+          - /url: https://startupbase.io/products/techdome-solutions?utm_source=startupbase&utm_medium=badge&utm_campaign=launch-badge-neutral
+          - img "Launched on StartupBase"
+        - link "Featured on the Postmake directory":
+          - /url: https://postmake.io/submit
+          - img "Featured on the Postmake directory"
+        - link "TechBehemoths Verification":
+          - /url: https://techbehemoths.com/company/techdome
+          - img "TechBehemoths Verification"
+        - link [ref=e2250] [cursor=pointer]:
+          - /url: https://businessfirms.co/company/techdome
+          - img "BusinessFirms certified company" [ref=e2251]
+  - alert [ref=e2252]
+  - button "Open Pod chat" [ref=e2253]
+  - region "Cookie banner" [ref=e2261]:
+    - generic [ref=e2262]:
+      - paragraph [ref=e2263]:
+        - text: We use cookies to make this site work, to understand which content interests visitors, and to deliver content and ads tailored to your interests. Nothing beyond what the site needs runs until you choose. For more information, review our
+        - link "Cookies Policy" [ref=e2264] [cursor=pointer]:
+          - /url: /cookie-policy
+        - text: and
+        - link "Privacy Notice" [ref=e2265] [cursor=pointer]:
+          - /url: /privacy
+        - text: .
+      - generic [ref=e2266]:
+        - button "Cookies Settings" [ref=e2267]
+        - button "Reject All" [ref=e2268]
+        - button "Accept All Cookies" [ref=e2269]
+```
+
+# Test source
+
+```ts
+  1  | import { expect, type Page, type Locator } from '@playwright/test';
+  2  | 
+  3  | /**
+  4  |  * Selector strategy: role + accessible name first (these mirror what a user
+  5  |  * and a screen reader perceive, and they survive Tailwind class churn).
+  6  |  * Techdome's markup is utility-class soup with no data-testid attributes,
+  7  |  * so CSS class selectors are avoided entirely.
+  8  |  */
+  9  | export class BasePage {
+  10 |   readonly header: Locator;
+  11 |   readonly primaryNav: Locator;
+  12 |   readonly homeLink: Locator;
+  13 |   readonly headerContactLink: Locator;
+  14 |   readonly mobileMenuButton: Locator;
+  15 |   readonly mobileMenuCloseButton: Locator;
+  16 |   /** Panel referenced by the hamburger's aria-controls="mobile-nav". */
+  17 |   readonly mobileNav: Locator;
+  18 |   readonly footer: Locator;
+  19 | 
+  20 |   constructor(readonly page: Page) {
+  21 |     this.header = page.locator('header').first();
+  22 |     this.primaryNav = page.getByRole('navigation', { name: 'Primary' });
+  23 |     this.homeLink = this.header.getByRole('link', { name: /Techdome Venture Studio — home/ });
+  24 |     this.headerContactLink = this.header.getByRole('link', { name: 'Contact Us' });
+  25 |     this.mobileMenuButton = page.getByRole('button', { name: 'Open navigation' });
+  26 |     this.mobileMenuCloseButton = page.getByRole('button', { name: 'Close navigation' });
+  27 |     this.mobileNav = page.locator('#mobile-nav');
+  28 |     this.footer = page.locator('footer');
+  29 |   }
+  30 | 
+  31 |   async goto(path: string) {
+  32 |     const response = await this.page.goto(path, { waitUntil: 'domcontentloaded' });
+  33 |     return response;
+  34 |   }
+  35 | 
+  36 |   /**
+  37 |    * Opens the hamburger menu. A tap that lands before React hydrates does nothing (seen as
+  38 |    * a flaky run), so retry the tap only while the menu is still closed. Never toggle it
+  39 |    * shut again.
+  40 |    */
+  41 |   async openMobileMenu() {
+  42 |     await expect(async () => {
+  43 |       if (await this.mobileMenuButton.isVisible()) await this.mobileMenuButton.click();
+  44 |       await expect(this.mobileMenuCloseButton).toHaveAttribute('aria-expanded', 'true', { timeout: 2000 });
+> 45 |     }).toPass({ timeout: 15_000 });
+     |        ^ Error: expect(locator).toHaveAttribute(expected) failed
+  46 |   }
+  47 | 
+  48 |   navMenuButton(name: 'What we do' | 'Proof' | 'Company') {
+  49 |     return this.primaryNav.getByRole('button', { name });
+  50 |   }
+  51 | 
+  52 |   metaDescription() {
+  53 |     return this.page.locator('meta[name="description"]').getAttribute('content');
+  54 |   }
+  55 | }
+  56 | 
+```
